@@ -2,7 +2,7 @@
   <img src="https://avatars.githubusercontent.com/u/82080108?v=4" width="96" alt="Ze Zhang">
 </p>
 
-<h2 align="center">你好，我是 Ze Zhang 👋</h2>
+<h2 align="center">你好，我是 张泽👋</h2>
 
 <p align="center">喜欢把日常里的小麻烦做成工具，也喜欢弄清楚 AI 为什么会出错。</p>
 
