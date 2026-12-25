@@ -14,11 +14,11 @@
 
 | 项目 | 需求背景 | 技术选型与实现 |
 | :--- | :--- | :--- |
+| [Shortlink · LinkScope](https://github.com/Zero-lll/short-link) | 短链按分组存储，访问请求却只有域名和短码。系统需要定位目标分表，并及时识别失效链接。 | 基于 nageoffer/shortlink 二次开发。沿用 Redis 缓存和 ShardingSphere 分表路由，完善有效期校验、跨服务错误传递和到期提醒。 |
+| [知屿 · 多 Agent 知识库](https://github.com/Zero-lll/agent-knowledge-hub) | 跨文档问答需要关联分散的实体信息，保留原文依据，并在资料变更后更新索引。 | 用 LangGraph 编排 4 个 Agent，以 Chroma 检索原文片段、Neo4j 补充实体关系，按文档来源增量更新两类索引。 |
 | [Evolve · 训练计划管理](https://github.com/Zero-lll/Evolve) | 训练时间和身体状态经常变化，固定周计划难以适应临时调整。 | 用 Python 规则筛选满足时间和恢复要求的方案，再由 DeepSeek 结合训练记录辅助排序。模型不可用时回退到规则方案。 |
 | [GUI Intelligence Lab](https://github.com/Zero-lll/GUI-Intelligence-Lab) | 网页助手选型需要在相同任务下比较模型的控件定位能力，并能复查误差来源。 | 用 FastAPI 和 SQLite 管理评测任务与历史结果。统一截图、指令和坐标格式，在 585 张网页截图、1,763 个标注目标上对比 5 款模型。 |
 | [Insight Copilot](https://github.com/Zero-lll/Insight-Copilot) | 竞品反馈分散在多个 GitHub 仓库，需求评审需要同时核对问题频次、原帖和反例。 | 用 SQLite 保存 6 款 AI 创作工具的 25,238 条主帖，结合 FTS5 全文检索与 FAISS 向量检索筛选候选，再由 Agent 逐条判读。 |
-| [Shortlink · LinkScope](https://github.com/Zero-lll/short-link) | 短链按分组存储，访问请求却只有域名和短码。系统需要定位目标分表，并及时识别失效链接。 | 基于 nageoffer/shortlink 二次开发。沿用 Redis 缓存和 ShardingSphere 分表路由，完善有效期校验、跨服务错误传递和到期提醒。 |
-| [知屿 · 多 Agent 知识库](https://github.com/Zero-lll/agent-knowledge-hub) | 跨文档问答需要关联分散的实体信息，保留原文依据，并在资料变更后更新索引。 | 用 LangGraph 编排 4 个 Agent，以 Chroma 检索原文片段、Neo4j 补充实体关系，按文档来源增量更新两类索引。 |
 
 ### 技术实践与取舍
 
