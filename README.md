@@ -12,13 +12,13 @@
 
 ### 最近做的项目
 
-| 项目 | 背景与目标 | 技术实现 | 结果与验证 |
-| :--- | :--- | :--- | :--- |
-| [Shortlink · LinkScope](https://github.com/Zero-lll/short-link) | 自定义短链缺少截止时间时仍能创建，导致链接长期有效。需要统一创建和编辑接口的校验规则。 | 基于 nageoffer/shortlink 二次开发，将有效期校验集中到服务端写入前，批量请求先校验公共参数。 | 本地对照测试中，20 秒短链到期后跳转至失效页，永久短链在两个时间点均正常跳转。 |
-| [知屿 · 多 Agent 知识库](https://github.com/Zero-lll/agent-knowledge-hub) | 项目资料分散且频繁修订，跨文档问答既要能追溯原文，也要避免每次更新都重建全库。 | 用 LangGraph 编排 4 个 Agent，结合 Chroma 向量检索与 Neo4j 关系查询，按来源维护索引。 | 回答可定位到原文片段。文档修订时只重建受影响的索引，其余文档无需重新编码。 |
-| [Evolve · 训练计划管理](https://github.com/Zero-lll/Evolve) | 训练时间临时缩短时，模型可能推荐超时方案。调期建议需要满足时间和恢复约束。 | 用 Python 规则剔除不可行方案，再由 DeepSeek 结合训练记录辅助选择，保留原计划作为备选。 | 在脱敏盲测的复测中，预筛选后的候选集通过 36/36 例，混入超时选项的另一组仅通过 10/24 例。 |
-| [GUI Intelligence Lab](https://github.com/Zero-lll/GUI-Intelligence-Lab) | 模型请求失败会影响网页助手的实际表现。选型时需要区分首轮交付率和控件定位准确率。 | 用 FastAPI 和 SQLite 管理 5 款模型的评测任务，统一截图、指令与坐标格式，分别统计首轮结果和共同样本命中率。 | 在 7 个网页的对照实验中，DeepSeek V4.1 Flash 与 Kimi K2.5 均命中 14/16 个共同目标，前者首轮多答对 2 题。 |
-| [Insight Copilot](https://github.com/Zero-lll/Insight-Copilot) | 不同 GitHub 仓库的反馈量差异较大，跨产品比较需要核实原帖并检索反例。 | 用 SQLite 管理 6 款 AI 创作工具的反馈，结合 FTS5 与 FAISS 检索，由 Agent 核验证据并补查反例。 | 在一次 ComfyUI 与 Fooocus 对比中，Agent 对 58 条候选中的 53 条完成了有效判读。因样本分布不均，报告仅展示个案，未据此给产品排名。 |
+| 项目 | 需求背景 | 技术选型与实现 |
+| :--- | :--- | :--- |
+| [Shortlink · LinkScope](https://github.com/Zero-lll/short-link) | 短链按分组存储，访问请求却只有域名和短码。系统需要定位目标分表，并及时识别失效链接。 | 基于 nageoffer/shortlink 二次开发。沿用 Redis 缓存和 ShardingSphere 分表路由，完善有效期校验、跨服务错误传递和到期提醒。 |
+| [知屿 · 多 Agent 知识库](https://github.com/Zero-lll/agent-knowledge-hub) | 跨文档问答需要关联分散的实体信息，保留原文依据，并在资料变更后更新索引。 | 用 LangGraph 编排 4 个 Agent，以 Chroma 检索原文片段、Neo4j 补充实体关系，按文档来源增量更新两类索引。 |
+| [Evolve · 训练计划管理](https://github.com/Zero-lll/Evolve) | 训练时间和身体状态经常变化，固定周计划难以适应临时调整。 | 用 Python 规则筛选满足时间和恢复要求的方案，再由 DeepSeek 结合训练记录辅助排序。模型不可用时回退到规则方案。 |
+| [GUI Intelligence Lab](https://github.com/Zero-lll/GUI-Intelligence-Lab) | 网页助手选型需要在相同任务下比较模型的控件定位能力，并能复查误差来源。 | 用 FastAPI 和 SQLite 管理评测任务与历史结果。统一截图、指令和坐标格式，在 585 张网页截图、1,763 个标注目标上对比 5 款模型。 |
+| [Insight Copilot](https://github.com/Zero-lll/Insight-Copilot) | 竞品反馈分散在多个 GitHub 仓库，需求评审需要同时核对问题频次、原帖和反例。 | 用 SQLite 保存 6 款 AI 创作工具的 25,238 条主帖，结合 FTS5 全文检索与 FAISS 向量检索筛选候选，再由 Agent 逐条判读。 |
 
 ### 技术实践与取舍
 
