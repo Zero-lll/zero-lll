@@ -25,6 +25,8 @@
 | [练完随手记 · Evolve](https://github.com/Zero-lll/Evolve) | 能不能用一句语音记下训练感受，让下一次计划更适合当天的状态？ |
 | [GUI Intelligence Lab](https://github.com/Zero-lll/GUI-Intelligence-Lab) | 给 5 个模型看同样的网页，它们会点到哪里？用 585 张真实网页、1,763 个标注目标，逐例对比它们的落点。 |
 | [Insight Copilot](https://github.com/Zero-lll/Insight-Copilot) | 翻完两万多条 GitHub Issue，哪些问题值得优先解决？每条需求都可以回到用户原话里核对。 |
+| [Shortlink · LinkScope](https://github.com/Zero-lll/short-link) | 分享出去的短链快到期了，怎么提前发现？我在原有短链系统上加了到期提醒，也把有效期和跳转目标放在一起，方便逐条核对。 |
+| [知屿 · 多 Agent 知识库](https://github.com/Zero-lll/agent-knowledge-hub) | 答案散在手册和表格里，怎么查清它的出处？四个 Agent 分工处理文档、提取关系、检索和更新，回答里的引用可以直接带你回到原文。 |
 
 ### 🔍 做项目时遇到的三个难题
 
